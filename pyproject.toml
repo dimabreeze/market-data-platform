@@ -3,12 +3,16 @@ name = "market-data-platform"
 version = "0.1.0"
 description = "End-to-end data platform on market data (learning project)."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 # Runtime dependencies are added per feature with `uv add <pkg>`, not up front.
-dependencies = []
+dependencies = [
+    "boto3>=1.44.19",
+    "httpx>=0.29.0",
+]
 
 [dependency-groups]
 dev = [
+    "boto3-stubs[s3]>=1.44.19",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -22,7 +26,7 @@ package = false
 # --------------------------------------------------------------------------- ruff
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [
@@ -45,7 +49,7 @@ select = [
 
 # --------------------------------------------------------------------------- mypy
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 # Strict typing is enforced only where CLAUDE.md asks for it.
 files = ["ingestion", "streaming"]

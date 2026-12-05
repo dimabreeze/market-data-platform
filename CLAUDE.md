@@ -41,7 +41,7 @@ If a task mixes zones, split it and say which part is mine.
 
 ## Engineering standards
 
-- Python 3.12+, managed with `uv`. Lint and format with `ruff`, types with `mypy --strict`
+- Python 3.14+, managed with `uv`. Lint and format with `ruff`, types with `mypy --strict`
   on `ingestion/` and `streaming/`, tests with `pytest`.
 - Every load is **idempotent**: re-running a day must not create duplicates.
 - Every pipeline supports **backfill** for an arbitrary date range.

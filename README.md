@@ -22,7 +22,7 @@ learning project, so the repo favours clarity and documented decisions over spee
 
 ## Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) (it installs the pinned Python 3.12 itself)
+Requires [uv](https://docs.astral.sh/uv/) (it installs the pinned Python 3.14 itself)
 and Docker with the Compose plugin.
 
 ```bash
