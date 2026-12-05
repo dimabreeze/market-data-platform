@@ -14,7 +14,7 @@ learning project, so the repo favours clarity and documented decisions over spee
 | --- | --- | --- |
 | Sources | exchange REST + WebSocket, ECB FX rates, Postgres (OLTP) | same |
 | Ingestion | Python batch loader, Kafka, Debezium (CDC) | same |
-| Lake | MinIO: bronze raw files, silver Iceberg | S3 |
+| Lake | Garage (S3-compatible): bronze raw files, silver Iceberg | S3 |
 | Warehouse | DuckDB | Redshift Serverless / Snowflake |
 | Transform | dbt (staging → intermediate → marts), Spark | same |
 | Orchestration | Airflow | Airflow |
@@ -22,13 +22,21 @@ learning project, so the repo favours clarity and documented decisions over spee
 
 ## Quick start
 
-Requires [uv](https://docs.astral.sh/uv/) (it installs the pinned Python 3.12 itself).
+Requires [uv](https://docs.astral.sh/uv/) (it installs the pinned Python 3.12 itself)
+and Docker with the Compose plugin.
 
 ```bash
-make install   # create .venv, install locked dependencies
-make test      # ruff + mypy --strict + pytest
-make help      # list all targets
+make install       # create .venv, install locked dependencies
+make test          # ruff + mypy --strict + pytest
+make up            # generate .env (first run), start the local lake (Garage)
+make garage-init   # first run only: cluster layout, S3 key, buckets bronze/silver
+make down          # stop the stack; data in ./data/garage is kept
+make help          # list all targets
 ```
+
+Local S3 endpoint: `http://localhost:3900` (path-style, region `garage`). Credentials are
+in `.env`. The Garage web UI is at `http://localhost:3903` and asks for `GARAGE_ADMIN_TOKEN`
+from `.env`. `.env` is git-ignored, so every new git worktree needs its own `make env`.
 
 ## Repository layout
 
@@ -37,6 +45,8 @@ make help      # list all targets
 | `ingestion/` | Python batch loaders (typed with `mypy --strict`) |
 | `streaming/` | Kafka producers/consumers (typed with `mypy --strict`) |
 | `tests/` | pytest suite |
+| `docker/` | Service configs mounted into containers (`docker/garage/garage.toml`) |
+| `scripts/` | Helper scripts called from the Makefile (`.env` and Garage setup) |
 | `docs/decisions/` | Architecture decision records, one short file per decision |
 | `LEARNING_LOG.md` | Append-only learning journal |
 
