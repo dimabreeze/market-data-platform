@@ -10,7 +10,11 @@ description: End-of-session routine - check my understanding and append an entry
 2. Ask me **3 questions** about this session's work, one at a time:
    - one "why did we do it this way" question,
    - one "what breaks if…" question,
-   - one concept question (e.g. "what is the grain of this fact table?").
+   - one concept question about a concept we worked through in this session.
+   **Only ask about what I worked through myself**: decisions I made, options I compared,
+   code I wrote. Never ask about a concept we have not covered yet, and never about
+   something you only mentioned once in an explanation. A new concept that came up goes
+   to the log as "to learn", not as a graded gap.
    Grade each answer: ✅ understood / ⚠️ partly / ❌ gap. Be honest, not encouraging.
 3. Append an entry to `LEARNING_LOG.md` (create it from the template if missing).
    Write it in English, short, in this exact format:
@@ -19,7 +23,7 @@ description: End-of-session routine - check my understanding and append an entry
    ## YYYY-MM-DD — Week N — <one-line topic>
    - Done: <what was built, with paths>
    - Learned: <1–3 concepts I now understand>
-   - Gaps: <questions graded ⚠️ or ❌, and anything I said I don't understand>
+   - Gaps: <questions graded ⚠️ or ❌, anything I said I don't understand, and new concepts to learn>
    - Next: <the next concrete step>
    - Hours: <ask me>
    ```

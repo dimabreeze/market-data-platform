@@ -21,8 +21,11 @@ static checks should play that role in Python.
 
 Option 1.
 
-- **Python 3.12** is pinned in `.python-version`. Airflow, dbt and PySpark lag behind
-  the newest CPython, so the latest interpreter would block their installation.
+- **Python 3.14** is pinned in `.python-version`. The first pin was 3.12, because
+  Airflow, dbt and PySpark usually lag behind the newest CPython. Moved to 3.14 on
+  2026-12-05 for `uuid.uuid7()` in the standard library (ADR 0003), after checking that
+  Airflow 3.4, PySpark 4.3, dbt-core 1.12, dbt-duckdb 1.11 and PyIceberg 0.12 declare
+  3.14 support. Airflow excludes 3.15, so the next upgrade needs the same check.
 - **`package = false`** in `[tool.uv]`: this is an application, not a library. Top-level
   folders are imported from the repo root (`pythonpath = ["."]` for pytest).
 - **`mypy --strict` only on `ingestion/` and `streaming/`**, as the standards require.
