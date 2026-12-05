@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install lint format typecheck unit test
+.PHONY: help install lint format typecheck unit test env up down garage-init
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -25,3 +25,16 @@ unit: ## pytest
 	uv run pytest || [ $$? -eq 5 ]
 
 test: lint typecheck unit ## Everything: ruff + mypy + pytest
+
+env: ## Create .env with generated secrets (an existing .env is kept)
+	scripts/make-env.sh
+
+up: env ## Start the local stack (Garage) and wait until it is healthy
+	mkdir -p data/garage/meta data/garage/data
+	docker compose up -d --wait
+
+down: ## Stop the local stack (data in ./data is kept)
+	docker compose down
+
+garage-init: ## One-time Garage setup: layout, S3 key, buckets (idempotent)
+	scripts/garage-init.sh
