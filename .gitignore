@@ -188,6 +188,9 @@ cython_debug/
 # macOS
 .DS_Store
 
+# Orca (agent IDE) workspaces and local state
+.orca/
+
 # Local data: MinIO volumes, DuckDB warehouse, downloaded raw files
 /data/
 *.duckdb
