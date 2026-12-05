@@ -179,3 +179,33 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# --- Project-specific ---------------------------------------------------------
+# Secrets: real values live in .env only; keep a committed template
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Local data: MinIO volumes, DuckDB warehouse, downloaded raw files
+/data/
+*.duckdb
+*.duckdb.wal
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+# .terraform.lock.hcl is intentionally committed
+
+# dbt
+dbt_packages/
+logs/
+# target/ is already ignored above
+
+# Airflow local runtime
+airflow.db
+airflow-webserver.pid

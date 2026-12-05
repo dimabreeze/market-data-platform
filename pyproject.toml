@@ -1,0 +1,58 @@
+[project]
+name = "market-data-platform"
+version = "0.1.0"
+description = "End-to-end data platform on market data (learning project)."
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime dependencies are added per feature with `uv add <pkg>`, not up front.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# An application, not a library: no build backend, no installable package.
+# Top-level folders (ingestion/, streaming/, ...) are imported from the repo root.
+package = false
+
+# --------------------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # isort
+    "N",       # pep8-naming
+    "UP",      # pyupgrade
+    "B",       # bugbear
+    "C4",      # comprehensions
+    "SIM",     # simplify
+    "PT",      # pytest style
+    "DTZ",     # naive datetimes: a classic source of market-data bugs
+    "S",       # bandit (hardcoded secrets, unsafe calls)
+    "RUF",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # plain `assert` is how pytest works
+
+# --------------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Strict typing is enforced only where CLAUDE.md asks for it.
+files = ["ingestion", "streaming"]
+
+# -------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]  # lets tests do `from ingestion import ...`
+addopts = ["-ra", "--strict-markers", "--strict-config"]
