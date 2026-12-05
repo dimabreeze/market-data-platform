@@ -56,7 +56,7 @@ If a task mixes zones, split it and say which part is mine.
 Sources: exchange REST API (historical trades/candles), exchange WebSocket (live
 trades), ECB FX rates, Postgres "trading app" (OLTP).
 Ingestion: Python batch loader; Kafka for streams; Debezium for CDC.
-Lake: S3 (MinIO locally) — bronze raw files, silver Iceberg; Spark for heavy transforms.
+Lake: S3 (Garage locally) — bronze raw files, silver Iceberg; Spark for heavy transforms.
 Warehouse: Redshift (DuckDB locally) with dbt staging → intermediate → marts;
 the same dbt project also builds on Snowflake.
 Orchestration: Airflow. Quality: dbt tests + Soda. Catalog: OpenMetadata.
